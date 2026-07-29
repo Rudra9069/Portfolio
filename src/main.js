@@ -27,45 +27,51 @@ document.addEventListener('mouseleave', () => {
 });
 
 
-// ===== MAGNETIC ELEMENTS =====
-document.querySelectorAll('.magnetic').forEach(el => {
-  const strength = parseInt(el.dataset.strength) || 20;
+// ===== MAGNETIC ELEMENTS (desktop only) =====
+const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
 
-  el.addEventListener('mousemove', (e) => {
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    el.style.transform = `translate(${x / (100 / strength)}px, ${y / (100 / strength)}px)`;
-  });
+if (!isTouchDevice) {
+  document.querySelectorAll('.magnetic').forEach(el => {
+    const strength = parseInt(el.dataset.strength) || 20;
 
-  el.addEventListener('mouseleave', () => {
-    el.style.transform = 'translate(0, 0)';
-    el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-    setTimeout(() => { el.style.transition = ''; }, 500);
-  });
-});
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      el.style.transform = `translate(${x / (100 / strength)}px, ${y / (100 / strength)}px)`;
+    });
 
-// ===== 3D TILT EFFECT =====
-document.querySelectorAll('[data-tilt]').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width;
-    const y = (e.clientY - rect.top) / rect.height;
-    const rotateX = (0.5 - y) * 12;
-    const rotateY = (x - 0.5) * 12;
-    card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'translate(0, 0)';
+      el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+      setTimeout(() => { el.style.transition = ''; }, 500);
+    });
   });
+}
 
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-    card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-    setTimeout(() => { card.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)'; }, 600);
-  });
+// ===== 3D TILT EFFECT (desktop only) =====
+if (!isTouchDevice) {
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateX = (0.5 - y) * 12;
+      const rotateY = (x - 0.5) * 12;
+      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
 
-  card.addEventListener('mouseenter', () => {
-    card.style.transition = 'none';
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+      card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+      setTimeout(() => { card.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)'; }, 600);
+    });
+
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'none';
+    });
   });
-});
+}
 
 // ===== PARTICLES CANVAS =====
 const canvas = document.getElementById('particles-canvas');
