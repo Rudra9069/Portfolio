@@ -701,6 +701,11 @@ img {
   background-clip: text;
 }
 
+.stat-value {
+  display: flex;
+  align-items: baseline;
+}
+
 .stat-label {
   font-size: 0.8rem;
   color: var(--text-muted);
