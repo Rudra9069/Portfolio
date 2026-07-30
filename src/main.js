@@ -2,16 +2,33 @@ import './style.css';
 
 // ===== LOADING SCREEN =====
 window.addEventListener('load', () => {
-  setTimeout(() => {
-    const loader = document.getElementById('loader');
-    loader.classList.add('hidden');
-    // Trigger hero animations after loader
-    setTimeout(() => {
-      document.querySelectorAll('.hero .reveal-text, .hero .reveal-scale').forEach((el, i) => {
-        setTimeout(() => el.classList.add('visible'), i * 120);
-      });
-    }, 300);
-  }, 2200);
+  const loader = document.getElementById('loader');
+  const progressEl = document.getElementById('loader-progress');
+  let current = 0;
+  const target = 100;
+  const duration = 2000;
+  const steps = 60;
+  const stepTime = duration / steps;
+
+  const timer = setInterval(() => {
+    const remaining = target - current;
+    const increment = Math.max(1, Math.ceil(remaining * 0.08));
+    current = Math.min(current + increment, target);
+
+    progressEl.style.width = current + '%';
+
+    if (current >= target) {
+      clearInterval(timer);
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        setTimeout(() => {
+          document.querySelectorAll('.hero .reveal-text, .hero .reveal-scale').forEach((el, i) => {
+            setTimeout(() => el.classList.add('visible'), i * 120);
+          });
+        }, 300);
+      }, 300);
+    }
+  }, stepTime);
 });
 
 // ===== SPOTLIGHT CURSOR =====
